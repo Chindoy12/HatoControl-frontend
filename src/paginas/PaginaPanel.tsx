@@ -30,11 +30,27 @@ export function PaginaPanel() {
 
   return (
     <main className="cuerpo">
-      <div className="fila" style={{ justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 26 }}>
+      <div
+        className="fila"
+        style={{
+          justifyContent: 'space-between',
+          alignItems: 'flex-end',
+          marginBottom: 26,
+          minHeight: 220,
+          padding: '28px 30px',
+          borderRadius: 18,
+          backgroundColor: '#13392b',
+          backgroundImage: 'linear-gradient(0deg, rgba(19,57,43,.92) 0%, rgba(19,57,43,.45) 70%, rgba(19,57,43,.15) 100%), url(/imagenes/finca.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div>
-          <h1>Hola, {sesion.nombre}</h1>
-          <div className="sub">
-            {sesion.rol === 'GANADERO' ? `¿Qué quieres registrar hoy en la finca ${sesion.nombreFinca}?` : `Cuenta de administrador · Finca ${sesion.nombreFinca}`}
+          <h1 style={{ color: '#fff' }}>
+            {sesion.rol === 'GANADERO' ? `Bienvenido a tu finca, ${sesion.nombre}` : `Bienvenido a la finca ${sesion.nombreFinca}, ${sesion.nombre}`}
+          </h1>
+          <div className="sub" style={{ color: '#e3eedd' }}>
+            {sesion.rol === 'GANADERO' ? `Finca ${sesion.nombreFinca} · ¿Qué quieres registrar hoy?` : 'Cuenta de administrador · ¿Qué quieres registrar hoy?'}
           </div>
         </div>
         {pendientes !== null && (
