@@ -201,6 +201,13 @@ h3 {
   display: none;
 }
 
+/* ---------- bienvenida (P05/P22): la foto llena la pantalla bajo el encabezado ---------- */
+.bienvenida {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100dvh - 150px);
+}
+
 /* ---------- cuerpo ---------- */
 .cuerpo {
   max-width: 1232px;
@@ -533,6 +540,9 @@ td {
 
 /* ---------- celular (RNF05, P15) ---------- */
 @media (max-width: 860px) {
+  .bienvenida {
+    min-height: calc(100dvh - 132px);
+  }
   h1 {
     font-size: 24px;
   }
@@ -597,5 +607,12 @@ td {
 @media (min-width: 861px) {
   .solo-cel {
     display: none !important;
+  }
+}
+
+/* Celulares angostos: el menú inferior tiene hasta siete opciones */
+@media (max-width: 380px) {
+  .menu-cel a {
+    font-size: 10px;
   }
 }

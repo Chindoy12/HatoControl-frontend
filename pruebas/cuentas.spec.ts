@@ -109,7 +109,7 @@ test.describe('Permisos y fincas (HU_022)', () => {
   test('HU_022 C1 · El administrador no ve Dashboard ni Administradores', async ({ page }) => {
     await entrar(page, ADMIN)
     const menu = page.locator('nav.menu')
-    await expect(menu.getByRole('link')).toHaveText(['Inicio', 'Animales', 'Sanidad', 'Reportes'])
+    await expect(menu.getByRole('link')).toHaveText(['Inicio', 'Animales', 'Sanidad', 'Registros', 'Reportes'])
     await expect(page.getByRole('link', { name: 'Ver dashboard' })).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'Gestionar' })).toHaveCount(0)
   })

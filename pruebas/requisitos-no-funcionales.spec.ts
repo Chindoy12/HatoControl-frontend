@@ -10,7 +10,7 @@ test.describe('RNF02 · Registro rápido: máximo 3 pantallas desde el inicio', 
 
   test('RNF02 · Registrar un animal: Inicio → Animales → Registrar animal', async ({ page }) => {
     const pantallas = [page.url()]
-    await page.getByRole('link', { name: 'Ir a Animales' }).click()
+    await page.locator('nav.menu').getByRole('link', { name: 'Animales' }).click()
     pantallas.push(page.url())
     await page.getByRole('link', { name: 'Registrar animal' }).click()
     pantallas.push(page.url())
@@ -19,13 +19,13 @@ test.describe('RNF02 · Registro rápido: máximo 3 pantallas desde el inicio', 
   })
 
   test('RNF02 · Registrar una vacuna: Inicio → Sanidad', async ({ page }) => {
-    await page.getByRole('link', { name: 'Ir a Sanidad' }).click()
+    await page.locator('nav.menu').getByRole('link', { name: 'Sanidad' }).click()
     await expect(page.getByRole('heading', { name: 'Registrar evento o actividad' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Vacuna', exact: true })).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('RNF02 · Registrar un peso: Inicio → Registros diarios', async ({ page }) => {
-    await page.getByRole('link', { name: 'Registrar peso o leche' }).click()
+    await page.locator('nav.menu').getByRole('link', { name: 'Registros' }).click()
     await expect(page.getByRole('button', { name: 'Guardar peso' })).toBeVisible()
   })
 })

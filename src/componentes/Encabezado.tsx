@@ -8,6 +8,7 @@ interface Opcion {
   ruta: string
   texto: string
   icono: NombreIcono
+  corto?: string
 }
 
 // Menú común de las pantallas internas: mostrarMenu(rol) y salir().
@@ -60,10 +61,10 @@ export function Encabezado({ sesion, alSalir }: { sesion: SesionResponse; alSali
         </div>
       </header>
       <nav className="menu-cel" aria-label="Menú">
-        {opciones.slice(0, 5).map((o) => (
+        {opciones.map((o) => (
           <NavLink key={o.ruta} to={o.ruta} className={({ isActive }) => (isActive ? 'activo' : '')}>
             <Icono nombre={o.icono} color="currentColor" tam={22} />
-            {o.texto}
+            {o.corto ?? o.texto}
           </NavLink>
         ))}
       </nav>
@@ -76,12 +77,13 @@ function mostrarMenu(sesion: SesionResponse): Opcion[] {
     { ruta: '/inicio', texto: 'Inicio', icono: 'casa' },
     { ruta: '/animales', texto: 'Animales', icono: 'vaca' },
     { ruta: '/sanidad', texto: 'Sanidad', icono: 'jeringa' },
+    { ruta: '/registros', texto: 'Registros', icono: 'bascula' },
     { ruta: '/reportes', texto: 'Reportes', icono: 'doc' },
   ]
   if (sesion.rol !== 'GANADERO') return comunes
   return [
     ...comunes,
     { ruta: '/dashboard', texto: 'Dashboard', icono: 'grafica' },
-    { ruta: '/administradores', texto: 'Administradores', icono: 'personas' },
+    { ruta: '/administradores', texto: 'Administradores', icono: 'personas', corto: 'Admin.' },
   ]
 }
