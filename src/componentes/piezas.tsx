@@ -100,11 +100,8 @@ export function Marca({ claro = false, tam = 24 }: { claro?: boolean; tam?: numb
   const s = tam + 10
   return (
     <span className={`logo${claro ? ' claro' : ''}`} style={{ fontSize: tam }}>
-      <svg width={s} height={s} viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M20 3c8 0 14 5 14 12 0 9-8 13-9 21H15C14 28 6 24 6 15 6 8 12 3 20 3z" fill="#9bcb3c" />
-        <circle cx="20" cy="12" r="3.6" fill="#13392b" />
-        <path d="M14 22h12M15.5 27h9" stroke="#13392b" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
+      <img src="/imagenes/logo.png" width={s} height={s} alt="" aria-hidden="true"
+        style={{ borderRadius: '50%', border: '2px solid #9bcb3c', objectFit: 'cover', flex: 'none' }} />
       <span>
         <span className="h">Hato</span>
         <span className="c">Control</span>
