@@ -302,13 +302,38 @@ h3 {
   flex: 1;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  padding-top: 10px;
+  align-items: flex-start;
+  padding-top: 16px;
 }
 @media (max-width: 860px) {
   .ingreso-zona {
     justify-content: center;
   }
+}
+@media (min-width: 861px) {
+  .pantalla-ingreso {
+    position: relative;
+  }
+  .ingreso-zona {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    padding-top: 0;
+  }
+}
+/* Versión más pequeña del formulario de ingreso */
+.vidrio.compacto h1 {
+  font-size: 24px;
+}
+.vidrio.compacto .pila {
+  gap: 12px;
+}
+.vidrio.compacto .inp {
+  height: 40px;
+}
+.vidrio.compacto .btn {
+  height: 42px;
 }
 /* Tarjeta transparente: deja ver la foto de atrás y mantiene el texto legible */
 .vidrio {

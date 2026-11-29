@@ -15,9 +15,9 @@ export function PaginaIngreso({ modo, alEntrar }: { modo: 'ingreso' | 'recuperar
         <div style={{ color: '#e3eedd', fontSize: 15, marginTop: 6 }}>Sistema de Gestión y Control Ganadero</div>
       </div>
       <div className="cuerpo ingreso-zona">
-        <div className="vidrio" style={{ padding: '34px 32px', width: 520, maxWidth: '100%' }}>
+        <div className="vidrio compacto" style={{ padding: '24px 24px 20px', width: 390, maxWidth: '100%' }}>
           {modo === 'ingreso' ? <Ingreso alEntrar={alEntrar} /> : <Recuperar />}
-          <div className="ayuda" style={{ marginTop: 22, textAlign: 'center' }}>
+          <div className="ayuda" style={{ marginTop: 16, textAlign: 'center' }}>
             Tus datos solo los ve tu finca. La contraseña viaja cifrada y nunca se guarda en el navegador.
           </div>
         </div>
