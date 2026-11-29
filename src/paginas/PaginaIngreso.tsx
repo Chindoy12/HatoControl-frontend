@@ -14,7 +14,7 @@ export function PaginaIngreso({ modo, alEntrar }: { modo: 'ingreso' | 'recuperar
         </Link>
         <div style={{ color: '#e3eedd', fontSize: 15, marginTop: 6 }}>Sistema de Gestión y Control Ganadero</div>
       </div>
-      <div className="cuerpo" style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, paddingTop: 10 }}>
+      <div className="cuerpo ingreso-zona">
         <div className="vidrio" style={{ padding: '34px 32px', width: 520, maxWidth: '100%' }}>
           {modo === 'ingreso' ? <Ingreso alEntrar={alEntrar} /> : <Recuperar />}
           <div className="ayuda" style={{ marginTop: 22, textAlign: 'center' }}>

@@ -65,9 +65,9 @@ function Ventajas() {
       <div className="ventajas-titulo">¿Qué ganas con HatoControl?</div>
       <div className="ventajas-marco">
         {VENTAJAS.map(([icono, titulo, texto], i) => (
-          <div key={titulo} className={`ventaja${i === actual ? ' activa' : ''}`} aria-hidden={i !== actual}>
-            <div className="ico" style={{ width: 56, height: 56 }}>
-              <Icono nombre={icono} tam={28} />
+          <div key={titulo} className={`ventaja vidrio${i === actual ? ' activa' : ''}`} aria-hidden={i !== actual}>
+            <div className="ico" style={{ width: 56, height: 56, background: 'rgba(155, 203, 60, 0.25)' }}>
+              <Icono nombre={icono} color="#c9f27a" tam={28} />
             </div>
             <h2 style={{ marginTop: 18 }}>{titulo}</h2>
             <div className="sub" style={{ fontSize: 16, lineHeight: 1.5 }}>{texto}</div>
