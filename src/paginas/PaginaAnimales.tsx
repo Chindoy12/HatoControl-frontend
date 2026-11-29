@@ -5,6 +5,7 @@ import { ErrorApi, enviar } from '../servicios/ClienteApi'
 import type { AnimalResponse, Proposito, Sexo } from '../tipos/dto'
 
 const POR_PAGINA = 10
+const DEL_GANADERO = '__ganadero'
 
 // Pantallas P06 y P15: listar(), filtrar() y abrirAnimal().
 export function PaginaAnimales() {
@@ -13,6 +14,7 @@ export function PaginaAnimales() {
   const [texto, setTexto] = useState('')
   const [sexo, setSexo] = useState<Sexo | null>(null)
   const [proposito, setProposito] = useState<Proposito | null>(null)
+  const [dueno, setDueno] = useState('')
   const [pagina, setPagina] = useState(1)
   const [error, setError] = useState('')
 
@@ -26,16 +28,24 @@ export function PaginaAnimales() {
       .catch((e) => setError(e instanceof ErrorApi ? e.message : 'No se pudo cargar el listado.'))
   }
 
-  // filtrar(): búsqueda por arete o nombre, sexo y propósito (HU_002)
+  // Dueños que tienen animales: el ganadero les dio alguno (por ejemplo, un ternero a un nieto)
+  const duenos = useMemo(() => {
+    const cuenta = new Map<string, number>()
+    for (const a of todos ?? []) if (a.dueno) cuenta.set(a.dueno, (cuenta.get(a.dueno) ?? 0) + 1)
+    return [...cuenta.entries()].sort(([x], [y]) => x.localeCompare(y, 'es'))
+  }, [todos])
+
+  // filtrar(): búsqueda por arete o nombre, sexo, propósito (HU_002) y dueño
   const filtrados = useMemo(() => {
     const t = texto.trim().toLowerCase()
     return (todos ?? []).filter(
       (a) =>
         (!t || a.codigoArete.toLowerCase().includes(t) || (a.nombre ?? '').toLowerCase().includes(t)) &&
         (!sexo || a.sexo === sexo) &&
-        (!proposito || a.proposito === proposito),
+        (!proposito || a.proposito === proposito) &&
+        (!dueno || (dueno === DEL_GANADERO ? !a.dueno : a.dueno === dueno)),
     )
-  }, [todos, texto, sexo, proposito])
+  }, [todos, texto, sexo, proposito, dueno])
 
   const paginas = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA))
   const actual = Math.min(pagina, paginas)
@@ -76,6 +86,16 @@ export function PaginaAnimales() {
             <b style={{ fontSize: 13, color: '#55635b', marginLeft: 6 }}>Propósito</b>
             <Chips valor={proposito} opciones={[['ENGORDE', 'Engorde'], ['LECHE', 'Leche'], ['PADRON', 'Padrón']]} alElegir={setProposito} />
           </div>
+          {duenos.length > 0 && (
+            <label className="chips" style={{ alignItems: 'center' }}>
+              <b style={{ fontSize: 13, color: '#55635b', marginLeft: 6 }}>Dueño</b>
+              <select className="inp" style={{ width: 'auto', minWidth: 170, height: 38 }} value={dueno} onChange={(e) => { setDueno(e.target.value); setPagina(1) }}>
+                <option value="">Todos</option>
+                <option value={DEL_GANADERO}>Del ganadero</option>
+                {duenos.map(([n, c]) => <option key={n} value={n}>{n} ({c})</option>)}
+              </select>
+            </label>
+          )}
         </div>
         {error && <div className="msg err">{error}</div>}
         {todos && filtrados.length === 0 && <SinRegistros />}
@@ -83,7 +103,7 @@ export function PaginaAnimales() {
           <>
             <div className="tabla solo-grande">
               <table>
-                <thead><tr><th>Arete</th><th>Nombre</th><th>Sexo</th><th>Propósito</th><th>Edad</th><th></th></tr></thead>
+                <thead><tr><th>Arete</th><th>Nombre</th><th>Sexo</th><th>Propósito</th><th>Edad</th>{duenos.length > 0 && <th>Dueño</th>}<th></th></tr></thead>
                 <tbody>
                   {visibles.map((a) => (
                     <tr key={a.codigoArete}>
@@ -92,6 +112,7 @@ export function PaginaAnimales() {
                       <td>{NOMBRE_SEXO[a.sexo]}</td>
                       <td><PropositoTag p={a.proposito} /></td>
                       <td style={{ color: a.edadMeses == null ? '#9aa59e' : undefined }}>{a.edadMeses == null ? 'sin registros' : `${a.edadMeses} meses`}</td>
+                      {duenos.length > 0 && <td>{a.dueno ?? <span style={{ color: '#9aa59e' }}>Del ganadero</span>}</td>}
                       <td style={{ textAlign: 'right' }}>
                         <button type="button" className="btn chico borde" onClick={() => abrirAnimal(a)}>Abrir <Icono nombre="flecha" color="#13392b" tam={14} /></button>
                       </td>
@@ -107,7 +128,7 @@ export function PaginaAnimales() {
                   <div className="ico" style={{ width: 40, height: 40 }}><Icono nombre="vaca" tam={20} /></div>
                   <div style={{ flex: 1 }}>
                     <b>{a.nombre ?? '—'}</b> <span className="ayuda">{a.codigoArete}</span>
-                    <div className="ayuda">{NOMBRE_SEXO[a.sexo]} · {a.edadMeses == null ? 'sin registros' : `${a.edadMeses} meses`}</div>
+                    <div className="ayuda">{NOMBRE_SEXO[a.sexo]} · {a.edadMeses == null ? 'sin registros' : `${a.edadMeses} meses`}{a.dueno ? ` · Dueño: ${a.dueno}` : ''}</div>
                   </div>
                   <PropositoTag p={a.proposito} />
                 </button>

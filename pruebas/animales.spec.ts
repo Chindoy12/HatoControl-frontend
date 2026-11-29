@@ -266,3 +266,31 @@ test.describe('Actualizar, eliminar y pasar a engorde (P16, P18)', () => {
     await expect(page.getByText('Ya es de engorde: no tiene cambios de propósito.')).toBeVisible()
   })
 })
+
+test.describe('Dueños de animales', () => {
+  test('Dueños C1 · Al elegir a David en «Dueño» solo salen sus animales', async ({ page }) => {
+    await entrar(page)
+    await page.goto('/animales')
+    await page.getByLabel('Dueño').selectOption('David')
+    const filas = page.locator('tbody tr')
+    await expect(filas).toHaveCount(1)
+    await expect(filas).toContainText('Tizón')
+    await page.getByLabel('Dueño').selectOption('Del ganadero')
+    await expect(page.locator('tbody')).not.toContainText('Tizón')
+  })
+
+  test('Dueños C2 · Registrar un animal con un dueño nuevo y verlo en su página', async ({ page }) => {
+    await entrar(page, ADMIN)
+    await page.goto('/animales/nuevo')
+    const codigo = unico('D')
+    const dueno = `Nieto ${codigo}`
+    await arete(page).fill(codigo)
+    await page.getByRole('button', { name: 'Macho', exact: true }).click()
+    await opcion(page, /^Engorde/).click()
+    await page.getByLabel('Dueño').fill(dueno)
+    await page.getByRole('button', { name: 'Guardar animal' }).click()
+    await expect(mensaje(page, 'ok')).toContainText(`Animal ${codigo} registrado correctamente.`)
+    await page.goto(`/animales/${codigo}`)
+    await expect(page.getByText(`Dueño: ${dueno}`)).toBeVisible()
+  })
+})

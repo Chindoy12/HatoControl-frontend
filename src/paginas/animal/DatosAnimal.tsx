@@ -23,6 +23,7 @@ export function DatosAnimal({ animal, pesos, partos, leche, periodo }: Props) {
           <h1>{animal.nombre ?? animal.codigoArete}</h1>
           <PropositoTag p={animal.proposito} />
           <span className="tag t-g">{NOMBRE_SEXO[animal.sexo]}</span>
+          {animal.dueno && <span className="tag t-a">Dueño: {animal.dueno}</span>}
         </div>
         <div className="sub">
           Arete <b>{animal.codigoArete}</b>

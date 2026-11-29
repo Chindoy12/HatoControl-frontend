@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ErrorApi, enviar } from '../../servicios/ClienteApi'
-import type { AnimalRequest, AnimalResponse, Proposito, Sexo } from '../../tipos/dto'
+import type { AnimalRequest, AnimalResponse, DuenoResponse, Proposito, Sexo } from '../../tipos/dto'
 import { Icono, NOMBRE_PROPOSITO, hoyIso, propositosDe } from '../piezas'
 import { Botones, CampoTexto, Resultado, Sexos } from './campos'
 import type { Errores, PropsFormulario, Valores } from './tipos'
 import { useFormulario } from './useFormulario'
 import { exigir } from './validaciones'
 
-const INICIALES: Valores = { codigoArete: '', nombre: '', fechaNacimiento: '', sexo: '', proposito: '' }
+const INICIALES: Valores = { codigoArete: '', nombre: '', fechaNacimiento: '', sexo: '', proposito: '', dueno: '' }
 
 const DESCRIPCION_PROPOSITO: Record<Proposito, string> = {
   LECHE: 'Producción diaria de leche',
@@ -21,15 +21,22 @@ export function FormularioAnimal(props: PropsFormulario) {
   const { codigoArete: areteRuta } = useParams()
   const edicion = !!areteRuta
   const [original, setOriginal] = useState<AnimalResponse | null>(null)
+  const [duenos, setDuenos] = useState<string[]>([])
   const f = useFormulario(props, { iniciales: INICIALES, validar: validarAnimal, guardar })
 
   const { setValores, setGeneral } = f
+  useEffect(() => {
+    enviar<DuenoResponse[]>({ metodo: 'GET', ruta: '/duenos' })
+      .then((lista) => setDuenos(lista.map((d) => d.nombre)))
+      .catch(() => setDuenos([]))
+  }, [])
+
   useEffect(() => {
     if (!areteRuta) return
     enviar<AnimalResponse>({ metodo: 'GET', ruta: `/animales/${encodeURIComponent(areteRuta)}` })
       .then((a) => {
         setOriginal(a)
-        setValores({ codigoArete: a.codigoArete, nombre: a.nombre ?? '', fechaNacimiento: a.fechaNacimiento ?? '', sexo: a.sexo, proposito: a.proposito })
+        setValores({ codigoArete: a.codigoArete, nombre: a.nombre ?? '', fechaNacimiento: a.fechaNacimiento ?? '', sexo: a.sexo, proposito: a.proposito, dueno: a.dueno ?? '' })
       })
       .catch((e) => setGeneral(e instanceof ErrorApi ? e.message : 'No se pudo cargar el animal.'))
   }, [areteRuta, setValores, setGeneral])
@@ -41,6 +48,7 @@ export function FormularioAnimal(props: PropsFormulario) {
       sexo: v.sexo as Sexo,
       fechaNacimiento: v.fechaNacimiento || null,
       proposito: v.proposito as Proposito,
+      dueno: v.dueno?.trim() || null,
     }
     if (edicion) await editar(animal)
     else await registrar(animal)
@@ -50,6 +58,7 @@ export function FormularioAnimal(props: PropsFormulario) {
     const a = await enviar<AnimalResponse>({ metodo: 'POST', ruta: '/animales', cuerpo: animal })
     f.setExito(<>Animal <Link to={`/animales/${encodeURIComponent(a.codigoArete)}`}>{a.codigoArete}</Link> registrado correctamente.</>)
     f.setValores(INICIALES)
+    if (a.dueno && !duenos.includes(a.dueno)) setDuenos([...duenos, a.dueno])
   }
 
   async function editar(animal: AnimalRequest) {
@@ -83,6 +92,8 @@ export function FormularioAnimal(props: PropsFormulario) {
             </div>
           </div>
           <ElegirProposito sexo={v.sexo} valor={v.proposito} error={f.errores.proposito} alElegir={(p) => f.cambiar('proposito', p)} />
+          <CampoTexto f={f} campo="dueno" etiqueta="Dueño" opciones={duenos} autocompletar="off"
+            ayuda="Déjalo vacío si el animal es del ganadero. Si se lo diste a alguien (por ejemplo, a un nieto), escribe su nombre o elígelo de la lista." />
           <div className="sep" style={{ margin: 0 }} />
           <Botones f={f} texto={edicion ? 'Guardar cambios' : 'Guardar animal'} />
         </form>

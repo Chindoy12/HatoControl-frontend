@@ -14,15 +14,20 @@ function Ayuda({ error, ayuda }: { error?: string; ayuda?: string }) {
   return ayuda ? <span className="ayuda">{ayuda}</span> : null
 }
 
-export function CampoTexto({ f, campo, etiqueta, ayuda, tipoInput = 'text', max, min, paso, autocompletar }: PropsCampo & {
-  tipoInput?: string; max?: string; min?: string; paso?: string; autocompletar?: string
+export function CampoTexto({ f, campo, etiqueta, ayuda, tipoInput = 'text', max, min, paso, autocompletar, opciones }: PropsCampo & {
+  tipoInput?: string; max?: string; min?: string; paso?: string; autocompletar?: string; opciones?: string[]
 }) {
   const error = f.errores[campo]
   return (
     <label className="campo">
       {etiqueta}
       <input className={`inp${error ? ' err' : ''}`} type={tipoInput} value={f.valores[campo] ?? ''} max={max} min={min} step={paso}
-        autoComplete={autocompletar} onChange={(e) => f.cambiar(campo, e.target.value)} aria-invalid={!!error} />
+        autoComplete={autocompletar} list={opciones ? `${campo}-opciones` : undefined} onChange={(e) => f.cambiar(campo, e.target.value)} aria-invalid={!!error} />
+      {opciones && (
+        <datalist id={`${campo}-opciones`}>
+          {opciones.map((o) => <option key={o} value={o} />)}
+        </datalist>
+      )}
       <Ayuda error={error} ayuda={ayuda} />
     </label>
   )
