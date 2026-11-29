@@ -15,7 +15,7 @@ export function PaginaIngreso({ modo, alEntrar }: { modo: 'ingreso' | 'recuperar
         <div style={{ color: '#e3eedd', fontSize: 15, marginTop: 6 }}>Sistema de Gestión y Control Ganadero</div>
       </div>
       <div className="cuerpo" style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, paddingTop: 10 }}>
-        <div className="card" style={{ padding: '34px 32px', width: 520, maxWidth: '100%', boxShadow: '0 18px 50px rgba(0, 0, 0, 0.28)' }}>
+        <div className="vidrio" style={{ padding: '34px 32px', width: 520, maxWidth: '100%' }}>
           {modo === 'ingreso' ? <Ingreso alEntrar={alEntrar} /> : <Recuperar />}
           <div className="ayuda" style={{ marginTop: 22, textAlign: 'center' }}>
             Tus datos solo los ve tu finca. La contraseña viaja cifrada y nunca se guarda en el navegador.
@@ -81,7 +81,7 @@ function Ingreso({ alEntrar }: { alEntrar: (s: SesionResponse) => void }) {
       </div>
       <button className="btn ancho" disabled={enviando}>{enviando ? 'Ingresando…' : 'Ingresar'}</button>
       {error && <Mensaje tipo="err">{error}</Mensaje>}
-      <div style={{ textAlign: 'center', fontSize: 14, color: '#55635b' }}>
+      <div style={{ textAlign: 'center', fontSize: 14 }}>
         ¿No tienes cuenta? <Link to="/registro" className="enlace" style={{ fontSize: 14 }}>Registra tu finca</Link>
       </div>
     </form>
@@ -113,7 +113,7 @@ function Recuperar() {
   }
 
   return (
-    <form className="card pila" style={{ width: 540, maxWidth: '100%', padding: '32px 36px' }} onSubmit={recuperarContrasena} noValidate>
+    <form className="pila" style={{ width: '100%' }} onSubmit={recuperarContrasena} noValidate>
       <span className="tag t-b" style={{ alignSelf: 'flex-start' }}>Paso 1</span>
       <h2>¿Olvidaste tu contraseña?</h2>
       <div className="sub" style={{ margin: 0 }}>Escribe el correo de tu cuenta de ganadero y te enviaremos un enlace.</div>
