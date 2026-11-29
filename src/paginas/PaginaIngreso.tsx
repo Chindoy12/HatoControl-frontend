@@ -1,38 +1,28 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { Figuras, Icono, Marca, Mensaje } from '../componentes/piezas'
+import { Icono, Marca, Mensaje } from '../componentes/piezas'
 import { ErrorApi, enviar } from '../servicios/ClienteApi'
 import type { IngresoRequest, SesionResponse } from '../tipos/dto'
 
 // Pantallas P02 y P04 (paso 1): ingresar() y recuperarContrasena().
 export function PaginaIngreso({ modo, alEntrar }: { modo: 'ingreso' | 'recuperar'; alEntrar: (s: SesionResponse) => void }) {
   return (
-    <>
-      <section className="banner" style={{ height: 230 }}>
-        <Figuras alto={230} hoja />
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center', zIndex: 2 }}>
-          <Link to="/" style={{ textDecoration: 'none' }}>
-            <Marca claro tam={36} />
-          </Link>
-        </div>
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center', color: '#cfe0c8', fontSize: 16, zIndex: 2 }}>
-          Sistema de Gestión y Control Ganadero
-        </div>
-      </section>
-      <main className="cuerpo" style={{ display: 'flex', justifyContent: 'center', gap: 80, flexWrap: 'wrap' }}>
-        {modo === 'ingreso' ? <Ingreso alEntrar={alEntrar} /> : <Recuperar />}
-        <aside className="solo-grande" style={{ width: 360, height: 420, borderRadius: 24, background: '#13392b', position: 'relative', overflow: 'hidden' }}>
-          <div className="arc" style={{ width: 300, height: 300, left: -120, bottom: -140, border: '46px solid #9bcb3c' }} />
-          <div className="arc" style={{ width: 180, height: 180, right: -60, top: -50, border: '30px solid #f2c230' }} />
-          <div style={{ position: 'absolute', left: 36, right: 36, top: 140, color: '#fff', fontSize: 24, fontWeight: 800, lineHeight: 1.25 }}>
-            Tus datos solo los ve tu finca.
+    <main className="fondo-foto fondo-ingreso pantalla-ingreso">
+      <div className="cuerpo" style={{ width: '100%', paddingTop: 24 }}>
+        <Link to="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
+          <Marca claro tam={28} />
+        </Link>
+        <div style={{ color: '#e3eedd', fontSize: 15, marginTop: 6 }}>Sistema de Gestión y Control Ganadero</div>
+      </div>
+      <div className="cuerpo" style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, paddingTop: 10 }}>
+        <div className="card" style={{ padding: '34px 32px', width: 520, maxWidth: '100%', boxShadow: '0 18px 50px rgba(0, 0, 0, 0.28)' }}>
+          {modo === 'ingreso' ? <Ingreso alEntrar={alEntrar} /> : <Recuperar />}
+          <div className="ayuda" style={{ marginTop: 22, textAlign: 'center' }}>
+            Tus datos solo los ve tu finca. La contraseña viaja cifrada y nunca se guarda en el navegador.
           </div>
-          <div style={{ position: 'absolute', left: 36, right: 36, top: 240, color: '#cfe0c8', fontSize: 14, lineHeight: 1.5 }}>
-            La contraseña viaja cifrada y nunca se guarda en el navegador.
-          </div>
-        </aside>
-      </main>
-    </>
+        </div>
+      </div>
+    </main>
   )
 }
 

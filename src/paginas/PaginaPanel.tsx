@@ -19,15 +19,7 @@ export function PaginaPanel() {
   const ganadero = sesion.rol === 'GANADERO'
 
   return (
-    <main
-      className="bienvenida"
-      style={{
-        backgroundColor: '#13392b',
-        backgroundImage: 'linear-gradient(0deg, rgba(19,57,43,.9) 0%, rgba(19,57,43,.35) 55%, rgba(19,57,43,.1) 100%), url(/imagenes/finca.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
+    <main className="bienvenida fondo-foto fondo-panel">
       <div className="cuerpo" style={{ width: '100%' }}>
         <h1 style={{ color: '#fff', fontSize: 'clamp(30px, 5vw, 52px)', lineHeight: 1.1, letterSpacing: -1 }}>
           {ganadero ? `Bienvenido a tu finca, ${sesion.nombre}` : `Bienvenido a la finca ${sesion.nombreFinca}, ${sesion.nombre}`}

@@ -201,6 +201,105 @@ h3 {
   display: none;
 }
 
+/* ---------- fotos de fondo a pantalla completa: 4K en pantallas grandes y 1920 px en celulares ---------- */
+.fondo-foto {
+  background-color: var(--noche);
+  background-size: cover;
+  background-position: center;
+}
+.fondo-inicio {
+  background-image: linear-gradient(100deg, rgba(19, 57, 43, 0.92) 0%, rgba(19, 57, 43, 0.7) 45%, rgba(19, 57, 43, 0.2) 100%),
+    url(/imagenes/ganado-4k.jpg);
+}
+.fondo-panel {
+  background-image: linear-gradient(0deg, rgba(19, 57, 43, 0.9) 0%, rgba(19, 57, 43, 0.35) 55%, rgba(19, 57, 43, 0.1) 100%),
+    url(/imagenes/finca-4k.jpg);
+}
+.fondo-ingreso {
+  background-image: linear-gradient(180deg, rgba(19, 57, 43, 0.75) 0%, rgba(19, 57, 43, 0.25) 40%, rgba(19, 57, 43, 0.55) 100%),
+    url(/imagenes/ingreso-4k.jpg);
+}
+@media (max-width: 860px) {
+  .fondo-inicio {
+    background-image: linear-gradient(180deg, rgba(19, 57, 43, 0.9) 0%, rgba(19, 57, 43, 0.75) 60%, rgba(19, 57, 43, 0.9) 100%),
+      url(/imagenes/ganado.jpg);
+  }
+  .fondo-panel {
+    background-image: linear-gradient(0deg, rgba(19, 57, 43, 0.9) 0%, rgba(19, 57, 43, 0.35) 55%, rgba(19, 57, 43, 0.1) 100%),
+      url(/imagenes/finca.jpg);
+  }
+  .fondo-ingreso {
+    background-image: linear-gradient(180deg, rgba(19, 57, 43, 0.75) 0%, rgba(19, 57, 43, 0.3) 40%, rgba(19, 57, 43, 0.6) 100%),
+      url(/imagenes/ingreso.jpg);
+  }
+}
+
+/* ---------- portada (P01): foto a pantalla completa y ventajas que cambian solas a la derecha ---------- */
+.portada {
+  min-height: 100dvh;
+  display: flex;
+}
+.portada-contenido {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  position: relative;
+  z-index: 2;
+}
+.portada-filas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding: 40px 0;
+}
+.ventajas {
+  flex: 0 1 420px;
+  width: 420px;
+  max-width: 100%;
+}
+.ventajas-titulo {
+  color: #f2c230;
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+.ventajas-marco {
+  display: grid;
+}
+.ventaja {
+  grid-area: 1 / 1;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 22px;
+  padding: 30px 30px 34px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+.ventaja.activa {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ventaja {
+    transform: none;
+    transition: opacity 0.4s linear;
+  }
+}
+
+/* ---------- ingreso (P02/P04): foto a pantalla completa con el formulario encima ---------- */
+.pantalla-ingreso {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 /* ---------- bienvenida (P05/P22): la foto llena la pantalla bajo el encabezado ---------- */
 .bienvenida {
   display: flex;
