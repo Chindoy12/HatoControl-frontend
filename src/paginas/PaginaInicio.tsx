@@ -69,9 +69,6 @@ export function PaginaInicio() {
             </div>
           ))}
         </div>
-        <p className="ayuda" style={{ textAlign: 'center', marginTop: 28 }}>
-          Foto de ganado en Úmbita, Boyacá: Gabriela Ríos (Unsplash).
-        </p>
       </section>
     </>
   )
